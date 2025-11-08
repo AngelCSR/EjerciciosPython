@@ -1,0 +1,29 @@
+import os
+os.system("clear")
+
+alumnosNotas = {}
+
+for i in range(4):
+    nombre = input(f"Introduce el nombre del alumno: ")
+    nota = float(input(f"Introduce la nota del alumno: "))
+    alumnosNotas.update({str(i): {"nombre": nombre, "nota": nota}})
+    ## Tambien se puede hacer asi
+  ##alumnosNotas[str(i)] = {"nombre": nombre, "nota": nota}
+
+aprobados = []
+suspensos = []
+sumaNot = 0
+
+for datos in alumnosNotas.values():
+    sumaNot += datos["nota"]
+
+    if datos["nota"] >= 5:
+        aprobados.append(datos["nombre"])
+    else:
+        suspensos.append(datos["nombre"])
+
+media = sumaNot / len(alumnosNotas)
+
+print("Aprobados:", aprobados)
+print("Suspensos:", suspensos)
+print("Media clase:", media)

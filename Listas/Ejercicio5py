@@ -1,0 +1,35 @@
+import os
+os.system("clear")
+usuarios={
+    "abellan":{
+        "nombre":"Alberto",
+        "apellido":"Abellán",
+        "password":"123123"
+    },
+    "root":{
+        "nombre":"Super",
+        "apellido":"Administrador",
+        "password":"good"
+    },
+    "bcamela":{
+        "nombre":"Benito",
+        "apellido":"Camela",
+        "password":"flauta"
+    }
+}
+
+for i in range(3):
+    usu=input(f"Introduce el nombre de usuario: ")
+    pas=input(f"Introduce la contraseña: ")
+
+    if usu in usuarios.keys():
+        if pas == usuarios[usu]["password"]:
+
+            nombre=usuarios[usu]["nombre"]
+            ape=usuarios[usu]["apellido"]
+            print(f"El nombre es {nombre} y el apellido es {ape}")
+            break
+    else:
+        print("Incorrecto")
+
+
